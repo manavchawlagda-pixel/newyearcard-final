@@ -1,68 +1,242 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>New Year Scrapbook ✨</title>
-    <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>New Year Scrapbook ✨</title>
+<style>
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f7dce9;
+    overflow-x: hidden;
+}
+
+/* Center Screens */
+.envelope-screen,
+.scrapbook {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Show Envelope First */
+.envelope-screen {
+    display: flex;
+}
+
+/* ENVELOPE */
+.envelope {
+    width: 280px;
+    height: 190px;
+    position: relative;
+    cursor: pointer;
+}
+
+.envelope-body {
+    background: #ffb3c6;
+    width: 100%;
+    height: 65%;
+    position: absolute;
+    bottom: 0;
+    border-radius: 5px;
+}
+
+.envelope-top {
+    width: 100%;
+    height: 70%;
+    background: #ff9fbe;
+    position: absolute;
+    top: 0;
+    clip-path: polygon(50% 70%, 0 0, 100% 0);
+    transition: transform 0.7s ease;
+}
+
+.open-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 80%;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* When opened */
+.opened .envelope-top {
+    transform: rotateX(180deg);
+}
+
+/* SCRAPBOOK PAGES */
+.scrapbook {
+    flex-direction: column;
+}
+
+.page {
+    background: rgba(255, 255, 255, 0.7);
+    width: 70%;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 20px auto;
+    animation: fadeIn 0.6s;
+}
+
+/* Buttons */
+button {
+    background: hotpink;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    border-radius: 8px;
+    margin: 8px;
+    cursor: pointer;
+}
+
+/* PHOTO BOX */
+.photo-box {
+    height: 120px;
+    border: 2px dashed #ff7eb6;
+    border-radius: 8px;
+    margin: 15px auto;
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* FINAL FOLDED NOTE */
+.folded-note {
+    width: 300px;
+    height: 180px;
+    background: #f1d9b8;
+    background-image: url(''); /* tua baad me img dega */
+    background-size: cover;
+    border-radius: 8px;
+    position: relative;
+    cursor: pointer;
+}
+
+.fold {
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    background: rgba(0,0,0,0.1);
+    transition: 0.7s ease;
+    transform-origin: top;
+}
+
+.fold-top {
+    top: 0;
+}
+
+.fold-bottom {
+    bottom: 0;
+    transform-origin: bottom;
+}
+
+.note-inner {
+    opacity: 0;
+    padding: 20px;
+    transition: 0.5s;
+}
+
+/* Fade In */
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+</style>
 </head>
 
 <body>
 
-<!-- ENVELOPE SCREEN -->
+<!-- Envelope Screen -->
 <div class="envelope-screen" id="envelopeScreen">
     <div class="envelope" onclick="openEnvelope()">
         <div class="envelope-top"></div>
         <div class="envelope-body"></div>
-        <p class="open-text">Open karrr bhaiii ✨</p>
+        <div class="open-text">Open karrr bhaiii ✨</div>
     </div>
 </div>
 
-<!-- SCRAPBOOK MAIN WRAPPER -->
+<!-- Scrapbook -->
 <div class="scrapbook" id="scrapbook">
 
-    <!-- Pink Rose -->
+    <!-- Page 1 -->
     <div class="page" id="page1">
         <h2>🌸 Pink Rose ✨</h2>
         <div class="photo-box">Pink Rose Photo Placeholder</div>
         <p>Yaha pink rose ka paragraph ayega.</p>
-        <button class="next" onclick="goTo(2)">Next</button>
+        <button onclick="goTo(2)">Next</button>
     </div>
 
-    <!-- Yellow Rose -->
+    <!-- Page 2 -->
     <div class="page" id="page2">
-        <h2>🌼 Yellow Rose ✨</h2>
-        <div class="photo-box">Yellow Rose Placeholder</div>
-        <p>Yaha yellow rose ka paragraph ayega.</p>
-        <button class="prev" onclick="goTo(1)">Prev</button>
-        <button class="next" onclick="goTo(3)">Next</button>
-    </div>
-
-    <!-- Sunflower -->
-    <div class="page" id="page3">
         <h2>🌻 Sunflower ✨</h2>
         <div class="photo-box">Sunflower Photo Placeholder</div>
         <p>Yaha sunflower ka paragraph ayega.</p>
-        <button class="prev" onclick="goTo(2)">Prev</button>
-        <button class="next" onclick="goTo(4)">Final</button>
+        <button onclick="goTo(1)">Prev</button>
+        <button onclick="goTo(3)">Next</button>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="page" id="page3">
+        <h2>🌼 Yellow Rose ✨</h2>
+        <div class="photo-box">Yellow Rose Photo Placeholder</div>
+        <p>Yaha yellow rose ka paragraph ayega.</p>
+        <button onclick="goTo(2)">Prev</button>
+        <button onclick="goTo(4)">Final</button>
     </div>
 
     <!-- FINAL NOTE -->
-    <div class="page final-note" id="page4">
+    <div class="page" id="page4">
+        <h2>💌 Final Note ✨</h2>
+
         <div class="folded-note" onclick="unfoldNote()">
             <div class="fold fold-top"></div>
             <div class="fold fold-bottom"></div>
             <div class="note-inner" id="noteInner">
-                <h2>❤️ Final Note ✨</h2>
-                <p>Yaha tera final paragraph ayega.  
-                Tu isko Notepad me edit karega.</p>
+                Yaha tera final paragraph ayega. Tu is line ko Notepad me edit karega.
             </div>
         </div>
-        <button class="prev" onclick="goTo(3)">Prev</button>
+
+        <button onclick="goTo(3)">Prev</button>
     </div>
 
 </div>
 
-<script src="script.js"></script>
+<script>
+
+function openEnvelope() {
+    const env = document.querySelector(".envelope");
+    env.classList.add("opened");
+
+    setTimeout(() => {
+        document.getElementById("envelopeScreen").style.display = "none";
+        document.getElementById("scrapbook").style.display = "flex";
+    }, 900);
+}
+
+function goTo(page) {
+    document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+    document.getElementById("page" + page).style.display = "block";
+}
+
+goTo(1);
+
+function unfoldNote() {
+    document.querySelector(".fold-top").style.transform = "rotateX(-180deg)";
+    document.querySelector(".fold-bottom").style.transform = "rotateX(180deg)";
+
+    setTimeout(() => {
+        document.getElementById("noteInner").style.opacity = 1;
+    }, 500);
+}
+
+</script>
+
 </body>
 </html>
