@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Year Scrapbook ✨</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- ENVELOPE SCREEN -->
+<div class="envelope-screen" id="envelopeScreen">
+    <div class="envelope" onclick="openEnvelope()">
+        <div class="envelope-top"></div>
+        <div class="envelope-body"></div>
+        <p class="open-text">Open karrr bhaiii ✨</p>
+    </div>
+</div>
+
+<!-- SCRAPBOOK MAIN WRAPPER -->
+<div class="scrapbook" id="scrapbook">
+
+    <!-- Pink Rose -->
+    <div class="page" id="page1">
+        <h2>🌸 Pink Rose ✨</h2>
+        <div class="photo-box">Pink Rose Photo Placeholder</div>
+        <p>Yaha pink rose ka paragraph ayega.</p>
+        <button class="next" onclick="goTo(2)">Next</button>
+    </div>
+
+    <!-- Yellow Rose -->
+    <div class="page" id="page2">
+        <h2>🌼 Yellow Rose ✨</h2>
+        <div class="photo-box">Yellow Rose Placeholder</div>
+        <p>Yaha yellow rose ka paragraph ayega.</p>
+        <button class="prev" onclick="goTo(1)">Prev</button>
+        <button class="next" onclick="goTo(3)">Next</button>
+    </div>
+
+    <!-- Sunflower -->
+    <div class="page" id="page3">
+        <h2>🌻 Sunflower ✨</h2>
+        <div class="photo-box">Sunflower Photo Placeholder</div>
+        <p>Yaha sunflower ka paragraph ayega.</p>
+        <button class="prev" onclick="goTo(2)">Prev</button>
+        <button class="next" onclick="goTo(4)">Final</button>
+    </div>
+
+    <!-- FINAL NOTE -->
+    <div class="page final-note" id="page4">
+        <div class="folded-note" onclick="unfoldNote()">
+            <div class="fold fold-top"></div>
+            <div class="fold fold-bottom"></div>
+            <div class="note-inner" id="noteInner">
+                <h2>❤️ Final Note ✨</h2>
+                <p>Yaha tera final paragraph ayega.  
+                Tu isko Notepad me edit karega.</p>
+            </div>
+        </div>
+        <button class="prev" onclick="goTo(3)">Prev</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
